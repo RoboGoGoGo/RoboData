@@ -1,4 +1,4 @@
-# RoboData
+# Awesome Robot Datasets and Data Resources
 
 A curated directory of **robot datasets and data resources** for imitation
 learning, offline reinforcement learning, generalist policies, world models and
