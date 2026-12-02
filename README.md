@@ -18,7 +18,7 @@ overlap; their sizes should not be added together as independent experience.
 - [Human video, hand-object interaction and motion](#human-video-hand-object-interaction-and-motion) — 5
 - [Dataset hubs and format documentation](#dataset-hubs-and-format-documentation)
 - [Choosing and using data](#choosing-and-using-data)
-- [Review notes](#review-notes) · [Contributing](#contributing)
+- [Review notes](#review-notes) · [Contributing](#contributing) · [License](#license)
 
 Robot trajectories, handheld demonstrations, simulation states and human videos
 provide different supervision. A shared file format does not make their robot
@@ -159,3 +159,9 @@ Keep this directory in the single root README.
   material changes and update the review date when sources are rechecked.
 - Keep entries brief and useful; literature reviews and individual paper lists
   are outside this directory's scope.
+
+## License
+
+The original directory content in this repository is licensed under the
+[MIT License](LICENSE). Linked datasets, software, models and other third-party
+materials retain their respective publishers' licenses and access conditions.
