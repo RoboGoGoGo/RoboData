@@ -5,8 +5,10 @@ learning, offline reinforcement learning, generalist policies, world models and
 adaptation. Find what the data contains, how it is packaged and where the
 publisher provides access.
 
-**30 dataset entries · source review: 2026-12-02.** The list includes dataset
-collections, distinct release versions and sample-data releases. Entries can
+**31 dataset entries + 6 simulation asset/model resources.** Baseline source
+review: **2026-12-02**; simulation data, generation and asset sources updated
+**2026-12-05**. Dataset entries include collections, distinct release versions
+and sample-data releases. Entries can
 overlap; their sizes should not be added together as independent experience.
 
 ## Contents
@@ -14,8 +16,11 @@ overlap; their sizes should not be added together as independent experience.
 - [Cross-robot and multitask manipulation](#cross-robot-and-multitask-manipulation) — 9
 - [Household, bimanual and contact-rich manipulation](#household-bimanual-and-contact-rich-manipulation) — 6
 - [Navigation and field robotics](#navigation-and-field-robotics) — 2
-- [Simulation and benchmark demonstrations](#simulation-and-benchmark-demonstrations) — 8
+- [Simulation and benchmark demonstrations](#simulation-and-benchmark-demonstrations) — 9
 - [Human video, hand-object interaction and motion](#human-video-hand-object-interaction-and-motion) — 5
+- [Simulation assets and robot models](#simulation-assets-and-robot-models) — 6
+- [How simulation demonstrations are generated](#how-simulation-demonstrations-are-generated)
+- [Download a selected task](#download-a-selected-task)
 - [Dataset hubs and format documentation](#dataset-hubs-and-format-documentation)
 - [Choosing and using data](#choosing-and-using-data)
 - [Review notes](#review-notes) · [Contributing](#contributing) · [License](#license)
@@ -68,10 +73,11 @@ robomimic suite also includes real-robot data, as noted below.
 | [CALVIN](<https://calvin.cs.uni-freiburg.de/>) | Language-conditioned, long-horizon manipulation in several simulated environments. | NumPy transition files and language annotations; publisher downloads include environment splits and a debug subset. | [Download instructions](<https://github.com/mees/calvin>) |
 | [DexMimicGen](<https://dexmimicgen.github.io/>) | Generated bimanual and dexterous simulation demonstrations. | HDF5 downloads through the official dataset host and a publisher download/playback script. | [Dataset download guide](<https://github.com/NVlabs/dexmimicgen#datasets>) |
 | [LIBERO](<https://libero-project.github.io/>) | Teleoperation demonstrations for simulated manipulation and lifelong-learning task suites. | Publisher demonstration downloader and suite-specific datasets; match the task and simulator versions. | [Dataset instructions](<https://github.com/Lifelong-Robot-Learning/LIBERO#datasets>) |
-| [ManiSkill demonstrations](<https://www.maniskill.ai/>) | Task-specific simulated robot demonstrations for manipulation and other supported environments. | HDF5 trajectories with JSON metadata. Compact downloads may contain simulator states without rendered observations. | [Downloads and trajectory format](<https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html>) |
+| [ManiSkill demonstrations](<https://www.maniskill.ai/>) | Simulation demonstrations collected through motion planning, teleoperation or trained policies; inspect the chosen dataset metadata. | HDF5 trajectories plus JSON metadata. Compact releases may require native replay to render observations; controller and simulator backend are recorded. | [Downloads and trajectory format](<https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html>) |
 | [MimicGen](<https://mimicgen.github.io/>) | Source human demonstrations and generated robot-manipulation datasets across task-reset distributions. | Released simulation datasets plus generation tooling; distinguish source demonstrations from generated trajectories. | [Released dataset guide](<https://mimicgen.github.io/docs/datasets/mimicgen_corl_2023.html>) |
 | [RoboCasa365](<https://robocasa.ai/>) | Kitchen manipulation with human-collected and MimicGen-generated simulation demonstrations. | Current docs describe LeRobot datasets with Parquet/video plus replay extras. Keep pretraining and target splits distinct. | [Using datasets](<https://robocasa.ai/docs/build/html/datasets/using_datasets.html>) |
 | [robomimic original demonstration suite](<https://robomimic.github.io/>) | Original demonstration benchmarks covering simulated and real robot manipulation. | HDF5 datasets with observations/actions and optional environment states; some releases need observation extraction. | [Dataset overview and schema](<https://robomimic.github.io/docs/datasets/overview.html>) |
+| [RoboTwin 2.0 demonstrations](https://robotwin-platform.github.io/) | Bimanual simulation trajectories from task scripts, motion planning and configured scene/embodiment variation. | Current collection guide uses XPolicyLab HDF5, with task-selective downloads and optional LeRobot v2.1/v3 conversion. Legacy raw HDF5 has a separate migration path. | [Dataset host](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0) · [Download, collection and conversion](https://robotwin-platform.github.io/doc/usage/collect-data.html) |
 
 ## Human video, hand-object interaction and motion
 
@@ -86,6 +92,56 @@ actuator commands.
 | [Ego-Exo4D](<https://ego-exo4d-data.org/>) | Synchronized first- and third-person recordings of skilled human activities, with multimodal annotations. | Agreement and access credentials required; its CLI supports choosing data parts. | [Getting started](<https://docs.ego-exo4d-data.org/getting-started/>) |
 | [Ego4D](<https://ego4d-data.org/>) | Egocentric human activity recordings and task-specific annotations. | Agreement and access credentials required. Use the official downloader to select subsets. | [Access guide](<https://ego4d-data.org/docs/start-here/>) |
 | [EPIC-KITCHENS-100](<https://epic-kitchens.github.io/>) | Egocentric kitchen video with human activity/action annotations. | Select the core EPIC-KITCHENS-100 release from the official dataset landing page. | [Dataset selector](<https://epic-kitchens.github.io/>) |
+
+## Simulation assets and robot models
+
+These six resources provide geometry, scenes or robot descriptions. They are
+counted separately from trajectory/video datasets above. A textured mesh or a
+robot MJCF does not itself supply demonstrations or a trained controller.
+
+| Resource · official source | Origin and available artifacts | Access, format and terms |
+|---|---|---|
+| [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) | Curated robot/sensor models derived from third-party descriptions, with model-specific provenance and conversion notes. | MJCF, meshes and example scenes; licenses are per model. This is a model collection, not a general action-demonstration dataset. |
+| [NVIDIA kitchen manipulation MJCF assets](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Objects-Kitchen-MJCF) | Publisher-provided kitchen objects and fixtures, including appliances and container models. | Category ZIPs contain self-contained MJCF, visual meshes, textures and decomposed collision meshes. The dataset card declares CC BY 4.0. |
+| [Objaverse-XL](https://github.com/allenai/objaverse-xl) | Object discovery and download tooling across contributed/source collections. | Inspect original per-object licenses and metadata. Visual geometry needs metric scale, collision and physical-property preparation before robot interaction. |
+| [RoboCasa object library](https://robocasa.ai/docs/build/html/assets/objects.html) | Objects sourced from Objaverse, Lightwheel and AI generation; scenes/fixtures are separate resource categories. | Use the [asset installation guide](https://robocasa.ai/docs/build/html/introduction/installation.html) and selected release notices. The [repository](https://github.com/robocasa/robocasa) distinguishes MIT code from CC BY 4.0 assets/datasets. |
+| [RoboTwin-OD](https://robotwin-platform.github.io/doc/objects/) | Publisher object models and task-oriented metadata used by the RoboTwin environments. | The [asset downloader](https://github.com/RoboTwin-Platform/RoboTwin/blob/main/assets/_download.py) selects object, embodiment and background archives from its dataset host. Preserve release and third-party notices. |
+| [YCB Object and Model Set](https://ycb-benchmarks.s3.amazonaws.com/index.html) | Scanned household objects, with textured meshes and separate image/point-cloud resources. | Per-object downloads include Google 16k/64k/512k scans where available. Dataset CC BY 4.0; downloader code MIT. Select the required representation and preserve attribution. |
+
+## How simulation demonstrations are generated
+
+| Project | Source of robot behavior | What can be reused |
+|---|---|---|
+| [ManiSkill](https://maniskill.readthedocs.io/en/latest/user_guide/data_collection/index.html) | Motion-planning programs, teleoperation and policy-generated rollouts. | Released demonstrations and collection scripts; use native replay when compact data omits observations. |
+| [MimicGen](https://mimicgen.github.io/docs/datasets/mimicgen_corl_2023.html) | Adapts source human demonstrations to new task-reset conditions, with an environment-specific interface. | Source demonstrations and generated datasets. A new task needs its own interface/subtask information; generation is not demonstration-free. |
+| [RoboCasa](https://robocasa.ai/docs/build/html/datasets/using_datasets.html) | Human demonstrations plus MimicGen augmentation. | Published human/generated data and matching task/scene splits; retain which source produced each episode. |
+| [RoboTwin](https://robotwin-platform.github.io/doc/usage/collect-data.html) | Task programs and native planning; [optional expert-code generation](https://robotwin-platform.github.io/doc/usage/expert-code-gen.html) can author/refine control logic. | Pre-collected trajectories or rerun the generator under chosen configs. Record seed-search/filtering and attempted failures when evaluating collection efficiency. |
+
+[EmbodiedGen](https://github.com/HorizonRobotics/EmbodiedGen) generates assets and
+worlds from images/text; its asset output still needs robot execution to become
+a demonstration. Conversion to another file format must preserve the robot,
+controller, coordinate frames, gripper convention, time base and camera streams.
+An ALOHA action vector does not become a Panda action vector through renaming.
+
+## Download a selected task
+
+These are upstream commands, run from the corresponding installed project;
+check its pinned release and configure storage before downloading:
+
+```sh
+# RoboCasa: one task; its downloader supports human/MimicGen and split selection.
+python -m robocasa.scripts.download_datasets --tasks PickPlaceCounterToCabinet
+
+# RoboTwin: one task in the documented XPolicyLab release layout.
+bash scripts/download_xpolicylab_data.sh adjust_bottle
+
+# ManiSkill: one environment; replay may be needed to produce visual observations.
+python -m mani_skill.utils.download_demo PickCube-v1
+```
+
+Use the linked guides for release-specific flags, replay and conversions. Keep
+original downloads alongside a separately versioned processed view; retain
+source hashes, collection method, embodiment and native train/evaluation split.
 
 ## Dataset hubs and format documentation
 
@@ -124,7 +180,9 @@ credentials and generated caches outside this source repository.
 This is a directory of publisher-described resources. Official overviews,
 dataset cards, download documentation and selected loader descriptions were
 screened on **2026-12-02**. Dataset payloads were not downloaded, decoded or
-verified end to end for this directory.
+verified end to end for this directory. The simulation/generation and asset
+resources added or clarified on **2026-12-05** were checked against publisher
+collection, download and format guides; this does not re-review every older row.
 
 - **Access:** public documentation can describe gated data. RoboMIND and Galaxea
   require accepting their Hugging Face access conditions. Ego4D/Ego-Exo4D require
