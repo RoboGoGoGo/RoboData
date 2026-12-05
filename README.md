@@ -1,5 +1,7 @@
 # Awesome Robot Datasets and Data Resources
 
+**Website directory:** [Browse on RoboGoGoGo](https://robogogogo.com/resource/robodata/).
+
 A curated directory of **robot datasets and data resources** for imitation
 learning, offline reinforcement learning, generalist policies, world models and
 adaptation. Find what the data contains, how it is packaged and where the
