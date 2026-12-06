@@ -7,9 +7,9 @@ learning, offline reinforcement learning, generalist policies, world models and
 adaptation. Find what the data contains, how it is packaged and where the
 publisher provides access.
 
-**31 dataset entries + 6 simulation asset/model resources.** Baseline source
+**33 dataset entries + 6 simulation asset/model resources.** Baseline source
 review: **2026-12-02**; simulation data, generation and asset sources updated
-**2026-12-05**. Dataset entries include collections, distinct release versions
+**2026-12-05**; agent-rollout and challenge data sources checked **2026-12-06**. Dataset entries include collections, distinct release versions
 and sample-data releases. Entries can
 overlap; their sizes should not be added together as independent experience.
 
@@ -18,7 +18,8 @@ overlap; their sizes should not be added together as independent experience.
 - [Cross-robot and multitask manipulation](#cross-robot-and-multitask-manipulation) — 9
 - [Household, bimanual and contact-rich manipulation](#household-bimanual-and-contact-rich-manipulation) — 6
 - [Navigation and field robotics](#navigation-and-field-robotics) — 2
-- [Simulation and benchmark demonstrations](#simulation-and-benchmark-demonstrations) — 9
+- [Simulation and benchmark demonstrations](#simulation-and-benchmark-demonstrations) — 10
+- [Agent execution traces](#agent-execution-traces) — 1
 - [Human video, hand-object interaction and motion](#human-video-hand-object-interaction-and-motion) — 5
 - [Simulation assets and robot models](#simulation-assets-and-robot-models) — 6
 - [How simulation demonstrations are generated](#how-simulation-demonstrations-are-generated)
@@ -71,6 +72,7 @@ robomimic suite also includes real-robot data, as noted below.
 
 | Dataset · official source | What it contains | Access and packaging | Data / documentation |
 |---|---|---|---|
+| [RoboSynChallenge data](https://huggingface.co/RoboSynChallenge/datasets) | Per-task simulation and physical manipulation collections for the synthetic-data challenge. | Publisher datasets and collection tooling; the inspected physical-task release uses Parquet episode tables. Match the selected task/release and inspect its data terms rather than inheriting the code license. | [Collection and access guide](https://github.com/EDEM-AI/RoboSynChallenge#datasets) |
 | [ALOHA / ACT simulation demonstrations](<https://tonyzhaozh.github.io/aloha/>) | Scripted and human demonstrations for simulated bimanual cube transfer and insertion. | HDF5 demonstration files linked from ACT. This entry refers to the released sim examples, not all real ALOHA recordings. | [Data and usage](<https://github.com/tonyzhaozh/act#updates>) |
 | [CALVIN](<https://calvin.cs.uni-freiburg.de/>) | Language-conditioned, long-horizon manipulation in several simulated environments. | NumPy transition files and language annotations; publisher downloads include environment splits and a debug subset. | [Download instructions](<https://github.com/mees/calvin>) |
 | [DexMimicGen](<https://dexmimicgen.github.io/>) | Generated bimanual and dexterous simulation demonstrations. | HDF5 downloads through the official dataset host and a publisher download/playback script. | [Dataset download guide](<https://github.com/NVlabs/dexmimicgen#datasets>) |
@@ -80,6 +82,14 @@ robomimic suite also includes real-robot data, as noted below.
 | [RoboCasa365](<https://robocasa.ai/>) | Kitchen manipulation with human-collected and MimicGen-generated simulation demonstrations. | Current docs describe LeRobot datasets with Parquet/video plus replay extras. Keep pretraining and target splits distinct. | [Using datasets](<https://robocasa.ai/docs/build/html/datasets/using_datasets.html>) |
 | [robomimic original demonstration suite](<https://robomimic.github.io/>) | Original demonstration benchmarks covering simulated and real robot manipulation. | HDF5 datasets with observations/actions and optional environment states; some releases need observation extraction. | [Dataset overview and schema](<https://robomimic.github.io/docs/datasets/overview.html>) |
 | [RoboTwin 2.0 demonstrations](https://robotwin-platform.github.io/) | Bimanual simulation trajectories from task scripts, motion planning and configured scene/embodiment variation. | Current collection guide uses XPolicyLab HDF5, with task-selective downloads and optional LeRobot v2.1/v3 conversion. Legacy raw HDF5 has a separate migration path. | [Dataset host](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0) · [Download, collection and conversion](https://robotwin-platform.github.io/doc/usage/collect-data.html) |
+
+## Agent execution traces
+
+These recordings document evaluated behavior. They are not automatically expert demonstrations or a demonstration-free training dataset.
+
+| Dataset · official source | What it contains | Access and packaging | Data / documentation |
+|---|---|---|---|
+| [Agent as Policy · RoboDojo rollouts](https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-robodojo) | Episode recordings, images supplied to the agent, tool calls and scored outcomes from robot-agent evaluation. | Public publisher dataset with **CC BY 4.0** model-card terms. Retain the task, observation access and execution history when reusing it. | [Official release and interpretation](https://github.com/agent-as-policy-2026/agent-as-policy#robodojo) |
 
 ## Human video, hand-object interaction and motion
 
