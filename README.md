@@ -7,19 +7,19 @@ learning, offline reinforcement learning, generalist policies, world models and
 adaptation. Find what the data contains, how it is packaged and where the
 publisher provides access.
 
-**33 dataset entries + 6 simulation asset/model resources.** Baseline source
+**36 dataset entries + 6 simulation asset/model resources.** Baseline source
 review: **2026-12-02**; simulation data, generation and asset sources updated
-**2026-12-05**; agent-rollout and challenge data sources checked **2026-12-06**. Dataset entries include collections, distinct release versions
+**2026-12-05**; agent-rollout and challenge data sources checked **2026-12-06**; selected real-robot RL, evaluation and agent-trace releases checked **2026-12-07**. Dataset entries include collections, distinct release versions
 and sample-data releases. Entries can
 overlap; their sizes should not be added together as independent experience.
 
 ## Contents
 
 - [Cross-robot and multitask manipulation](#cross-robot-and-multitask-manipulation) — 9
-- [Household, bimanual and contact-rich manipulation](#household-bimanual-and-contact-rich-manipulation) — 6
+- [Household, bimanual and contact-rich manipulation](#household-bimanual-and-contact-rich-manipulation) — 8
 - [Navigation and field robotics](#navigation-and-field-robotics) — 2
 - [Simulation and benchmark demonstrations](#simulation-and-benchmark-demonstrations) — 10
-- [Agent execution traces](#agent-execution-traces) — 1
+- [Agent execution traces](#agent-execution-traces) — 2
 - [Human video, hand-object interaction and motion](#human-video-hand-object-interaction-and-motion) — 5
 - [Simulation assets and robot models](#simulation-assets-and-robot-models) — 6
 - [How simulation demonstrations are generated](#how-simulation-demonstrations-are-generated)
@@ -56,6 +56,8 @@ does not promise a ready-made policy or compatibility with a particular trainer.
 | [Functional Manipulation Benchmark (FMB)](<https://functional-manipulation-benchmark.github.io/>) | Multi-stage manipulation and assembly with RGB-D, robot state, force/torque, actions and primitive labels. | ZIP archives of NumPy trajectory dictionaries; camera and action conventions are documented explicitly. | [Downloads and schema](<https://functional-manipulation-benchmark.github.io/dataset/index.html>) |
 | [FurnitureBench](<https://clvrai.github.io/furniture-bench/>) | Real furniture-assembly demonstrations with camera observations, state, actions and skill information. | The current dataset guide points to RLDS downloads through OXE; FurnitureSim is a separate simulator component. | [Dataset guide](<https://clvrai.github.io/furniture-bench/docs/tutorials/dataset.html>) |
 | [Mobile ALOHA](<https://mobile-aloha.github.io/>) | Whole-body teleoperation demonstrations for bimanual manipulation with a mobile base. | Use the project’s Datasets link and corresponding recording/visualization tools; keep real mobile data distinct from ACT’s sim examples. | [Dataset download](<https://drive.google.com/drive/folders/1FP5eakcxQrsHyiWBRDsMRvUfSxeykiDc>) |
+| [RW-RL Dataset](https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset) | Real-robot manipulation recordings spanning demonstrations, interventions and autonomous interaction; the available regimes vary by subset. | Public **CC BY 4.0** release with task-specific Parquet, camera videos and metadata. R1Lite/G2A and dual-arm SO101 releases have different schemas; inspect each task before mixing actions or labels. | [Current release and subset download guide](https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset#current-hub-release) |
+| [RW-RL Human Intervention Dataset](https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset) | Separately hosted R1Lite policy rollouts and human corrections, with per-frame control-authority flags. | Public **CC BY 4.0**; LeRobot v2.1 Parquet, per-camera video and JSONL metadata. Some episodes contain no intervention; this release does **not** supply scalar rewards or done flags. | [Schema and limitations](https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset#intervention-annotations) |
 | [Universal Manipulation Interface (UMI)](<https://umi-gripper.github.io/>) | Handheld gripper demonstrations with camera video, tracked end-effector poses and gripper motion. | Raw recording/SLAM pipeline and processed Zarr training data; an example session is available. | [Data processing and example](<https://github.com/real-stanford/universal_manipulation_interface#running-umi-slam-pipeline>) |
 
 ## Navigation and field robotics
@@ -85,11 +87,12 @@ robomimic suite also includes real-robot data, as noted below.
 
 ## Agent execution traces
 
-These recordings document evaluated behavior. They are not automatically expert demonstrations or a demonstration-free training dataset.
+These recordings include agent collection and evaluation behavior. They are not automatically expert demonstrations. Preserve the collection/evaluation split and any target-task exposure when using them for training.
 
 | Dataset · official source | What it contains | Access and packaging | Data / documentation |
 |---|---|---|---|
-| [Agent as Policy · RoboDojo rollouts](https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-robodojo) | Episode recordings, images supplied to the agent, tool calls and scored outcomes from robot-agent evaluation. | Public publisher dataset with **CC BY 4.0** model-card terms. Retain the task, observation access and execution history when reusing it. | [Official release and interpretation](https://github.com/agent-as-policy-2026/agent-as-policy#robodojo) |
+| [Agent as Policy · simulation traces](https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-sim) | Collection and evaluation episodes across RoboDojo, LIBERO, VLA-Arena, RoboTwin and RoboCasa, with observations, agent/tool traces and outcomes. | Public publisher dataset with **CC BY 4.0** model-card terms. The former RoboDojo dataset address redirects here; retain the benchmark, split, model and execution history. | [Canonical dataset card](https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-sim) |
+| [RoboColosseum-25K](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K) | Real-robot evaluation rollouts, including unsuccessful behavior, from Open and Fine-tune tracks. | Public **Apache-2.0** dataset. Open-track robot folders use LeRobot v3.0 with state/actions, camera video and evaluation metadata. Fine-tune folders vary: some trials provide video/scores without action-aligned data. | [Folder formats and track-specific coverage](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K) |
 
 ## Human video, hand-object interaction and motion
 
@@ -196,6 +199,11 @@ verified end to end for this directory. The simulation/generation and asset
 resources added or clarified on **2026-12-05** were checked against publisher
 collection, download and format guides; this does not re-review every older row.
 
+- **Targeted update, 2026-12-07:** publisher cards and public release metadata
+  were inspected for RW-RL, its separately hosted intervention subset,
+  RoboColosseum-25K and the renamed Agent as Policy simulation collection.
+  Broad program-level hour counts do not establish the contents of a selected
+  download. No dataset payload was downloaded or tested.
 - **Access:** public documentation can describe gated data. RoboMIND and Galaxea
   require accepting their Hugging Face access conditions. Ego4D/Ego-Exo4D require
   an agreement and credentials; AMASS requires registration. Check the selected
