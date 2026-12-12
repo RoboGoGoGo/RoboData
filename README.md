@@ -13,6 +13,8 @@ review: **2026-12-02**; simulation data, generation and asset sources updated
 and sample-data releases. Entries can
 overlap; their sizes should not be added together as independent experience.
 
+**Evaluation tip.** When a policy regresses, check that camera frames still align with actions, units match the controller and repeated episodes stay in one split. Preserve a dataset revision and a list of exclusions so another team can reproduce the comparison.
+
 ## Contents
 
 - [Cross-robot and multitask manipulation](#cross-robot-and-multitask-manipulation) — 9
